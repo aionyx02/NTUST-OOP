@@ -1,0 +1,20 @@
+# Visual Studio
+.vs/
+x64/
+Debug/
+Release/
+*.user
+*.suo
+
+# Build output
+*.exe
+*.obj
+*.pdb
+*.ilk
+*.idb
+
+# Course material (not redistributed)
+*.docx
+*.pdf
+*.txt
+grades.Output
