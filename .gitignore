@@ -18,3 +18,4 @@ Release/
 *.pdf
 *.txt
 grades.Output
+!slides/*.pdf
