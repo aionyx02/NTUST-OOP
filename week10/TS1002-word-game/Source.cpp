@@ -36,7 +36,12 @@ int main() {
 		visited[r][c] = false;
 		return false;
 	};
+	bool firstGame = true;
 	while (cin.peek() != EOF) {
+		if (!firstGame)
+			cout << "\n";
+		firstGame = false;
+
 		for (int i = 0; i < 4; ++i) {
 			getline(cin, line);
 			for (int j = 0; j < 4; ++j) {
@@ -44,6 +49,8 @@ int main() {
 			}
 		}
 		for (string word : fileword) {
+			if (word.size() < 3)
+				continue;
 			bool found = false;
 			for (int i = 0; i < 4 && !found; ++i) {
 				for (int j = 0; j < 4 && !found; ++j) {

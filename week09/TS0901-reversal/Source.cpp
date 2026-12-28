@@ -1,28 +1,37 @@
 #include <iostream>
 #include <algorithm>
-#include <set>
-#include <string>
+#include <cctype>
 #include <fstream>
+#include <map>
+#include <string>
 
 using namespace std;
 
-int main() {
-	string line;
-	fstream file("words.txt");
-	set<string> allwords;
+string toLower(string s) {
+	transform(s.begin(), s.end(), s.begin(), [](unsigned char c) { return (char)tolower(c); });
+	return s;
+}
 
-	while (getline(cin, line)) {
-		transform(line.begin(), line.end(), line.begin(), ::tolower);
-		allwords.insert(line);
+int main() {
+	ifstream file("words.txt");
+	if (!file.is_open()) {
+		cerr << "Cannot open words.txt" << endl;
+		return 1;
 	}
+
+	// lower-case word -> the word as written in words.txt
+	map<string, string> dictionary;
+	string word;
+	while (file >> word) {
+		dictionary.insert({ toLower(word), word });
+	}
+
 	string ans = "";
-	for (string word : allwords) {
-		string reverseword = word;
-		reverse(reverseword.begin(), reverseword.end());
-		if (reverseword != word && allwords.find(reverseword) != allwords.end()) {
-			if (ans.size() < word.size()) {
-				ans = word;
-			}
+	while (cin >> word) {
+		reverse(word.begin(), word.end());
+		auto it = dictionary.find(toLower(word));
+		if (it != dictionary.end() && it->second.size() > ans.size()) {
+			ans = it->second;
 		}
 	}
 	cout << ans << endl;

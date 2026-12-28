@@ -22,11 +22,13 @@ int main() {
 		int num_subnets = 1 << moremaskbit;
 		unsigned int ip = (a[0] << 24) | (a[1] << 16) | (a[2] << 8) | a[3];
 
-		unsigned int mask = (n == 0) ? 0 : (0xFFFFFFF << (32 - n));
+		unsigned int mask = (n == 0) ? 0 : (0xFFFFFFFFu << (32 - n));
 
 		unsigned int newwork = ip & mask;
 
-		unsigned int increment = (new_n == 32) ? 1 : (1 << 32 - new_n);
+		unsigned int increment = (new_n == 32) ? 1 : (1u << (32 - new_n));
+
+		printf("%u.%u.%u.%u\n", newwork >> 24, (newwork >> 16) & 0xFF, (newwork >> 8) & 0xFF, newwork & 0xFF);
 
 		for (int i = 0; i < m; i++) {
 			unsigned int current_subnet = newwork + (i * increment);
